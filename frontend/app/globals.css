@@ -1,0 +1,380 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Midknight Cipher Brand Colors — dark editorial palette:
+       deep black + warm white + gold accent + burgundy secondary,
+       in the spirit of mysterious modern streetwear */
+    --background: 11 11 13; /* #0B0B0D - Deep black background */
+    --foreground: 245 243 238; /* #F5F3EE - Warm white primary text */
+    --card: 21 21 24; /* #151518 - Surface */
+    --card-foreground: 245 243 238; /* #F5F3EE */
+    --popover: 28 28 32; /* #1C1C20 - Surface elevated */
+    --popover-foreground: 245 243 238; /* #F5F3EE */
+    --primary: 245 243 238; /* #F5F3EE - Warm white (primary CTAs) */
+    --primary-foreground: 11 11 13; /* #0B0B0D */
+    --secondary: 166 163 155; /* #A6A39B - Muted neutral */
+    --secondary-foreground: 11 11 13; /* #0B0B0D */
+    --muted: 42 42 47; /* #2A2A2F - Muted surface */
+    --muted-foreground: 166 163 155; /* #A6A39B - Muted text */
+    --accent: 176 141 87; /* #B08D57 - Gold accent */
+    --accent-foreground: 11 11 13; /* #0B0B0D */
+    --destructive: 220 38 38;
+    --destructive-foreground: 255 255 255;
+    --border: 42 42 47; /* #2A2A2F - Subtle border */
+    --input: 42 42 47; /* #2A2A2F */
+    --ring: 176 141 87; /* #B08D57 - Gold focus ring */
+    --radius: 0.25rem; /* Minimal rounding for premium feel */
+
+    /* Extended Design Tokens */
+    --success: 34 197 94;
+    --warning: 234 179 8;
+    --info: 59 130 246;
+    --accent-secondary: 124 31 53; /* #7C1F35 - Burgundy secondary accent */
+
+    /* Shadows — dark, subtle shadows */
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 24px -12px rgba(0, 0, 0, 0.4);
+    --shadow-card-hover: 0 2px 4px rgba(0, 0, 0, 0.4), 0 20px 32px -12px rgba(0, 0, 0, 0.5);
+
+  }
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    @apply border-border;
+  }
+  html {
+    @apply bg-background;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Typography Base Styles — display font for headlines, Inter for everything else */
+  h1, h2, h3 {
+    @apply font-display tracking-tight uppercase;
+    font-weight: 400;
+  }
+
+  h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl leading-[0.95];
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl lg:text-5xl leading-[0.95];
+  }
+
+  h3 {
+    @apply text-2xl md:text-3xl lg:text-4xl leading-tight;
+  }
+
+  h4 {
+    @apply text-xl md:text-2xl lg:text-3xl;
+  }
+
+  h5 {
+    @apply text-lg md:text-xl lg:text-2xl;
+  }
+
+  h6 {
+    @apply text-base md:text-lg lg:text-xl;
+  }
+
+  p {
+    @apply text-base leading-relaxed;
+  }
+
+  a {
+    @apply underline-offset-4 hover:underline;
+  }
+
+  /* Focus Styles */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-accent/20 text-foreground;
+  }
+}
+
+@layer components {
+  /* Container */
+  .container-custom {
+    @apply container mx-auto px-4 md:px-6 lg:px-8;
+  }
+
+  /* Section Spacing */
+  .section {
+    @apply py-12 md:py-16 lg:py-24;
+  }
+
+  .section-sm {
+    @apply py-8 md:py-12 lg:py-16;
+  }
+
+  .section-lg {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+
+  /* Grid Layouts */
+  .grid-products {
+    @apply grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8;
+  }
+
+  .grid-featured {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-12;
+  }
+
+  /* Typography Components */
+  .text-display {
+    @apply font-display text-3xl md:text-4xl lg:text-5xl uppercase tracking-tight leading-[0.95];
+  }
+
+  .text-heading {
+    @apply font-display text-2xl md:text-3xl lg:text-4xl uppercase tracking-tight leading-[0.95];
+  }
+
+  .text-subheading {
+    @apply text-lg md:text-xl lg:text-2xl font-medium;
+  }
+
+  .text-body {
+    @apply text-base leading-relaxed text-muted-foreground;
+  }
+
+  .text-caption {
+    @apply text-sm text-muted-foreground;
+  }
+
+  /* Price Typography */
+  .text-price {
+    @apply text-lg font-semibold;
+  }
+
+  .text-price-compare {
+    @apply text-sm line-through text-muted-foreground;
+  }
+
+  .text-discount {
+    @apply text-sm font-semibold text-accent;
+  }
+
+  /* Button Styles */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/80;
+  }
+
+  .btn-outline {
+    @apply border border-input bg-background hover:bg-accent hover:text-accent-foreground;
+  }
+
+  .btn-ghost {
+    @apply hover:bg-accent hover:text-accent-foreground;
+  }
+
+  /* Badge Styles */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-new {
+    @apply bg-foreground text-background;
+  }
+
+  .badge-sale {
+    @apply bg-accent text-accent-foreground;
+  }
+
+  .badge-limited {
+    @apply bg-secondary text-secondary-foreground;
+  }
+
+  /* Card Styles */
+  .card-product {
+    @apply bg-card text-card-foreground rounded-lg border border-border overflow-hidden;
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-hover {
+    @apply transition-all duration-300;
+  }
+
+  .card-hover:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+  }
+
+  /* Loading States */
+  .skeleton {
+    @apply animate-pulse bg-muted;
+  }
+
+  /* Focus Trap */
+  .focus-trap {
+    @apply focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Custom Animations */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes scale {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.05);
+    }
+  }
+
+  .animate-fadeInUp {
+    animation: fadeInUp 1s ease-out;
+  }
+
+  .animate-fadeInUp-forwards {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  .animate-fadeIn {
+    animation: fadeIn 0.2s ease-out;
+  }
+
+  .animate-slideInDown {
+    animation: slideInDown 0.3s ease-out;
+  }
+
+  .animate-slideInRight {
+    animation: slideInRight 0.3s ease-out;
+  }
+
+  .animate-scale {
+    animation: scale 10s ease-in-out infinite;
+  }
+
+  /* Hide Scrollbar */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Custom Scrollbar for Dark Theme */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgb(11 11 13);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgb(42 42 47);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(66 66 71);
+  }
+
+  /* Aspect Ratios */
+  .aspect-square {
+    aspect-ratio: 1 / 1;
+  }
+
+  .aspect-portrait {
+    aspect-ratio: 3 / 4;
+  }
+
+  .aspect-landscape {
+    aspect-ratio: 16 / 9;
+  }
+
+  /* Safe Area for Mobile */
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Print Styles */
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+  }
+
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

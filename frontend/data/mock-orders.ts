@@ -1,0 +1,118 @@
+// Mock order data for development
+import { Order, OrderItem, Address } from '@/types'
+
+export const mockAddresses: Address[] = [
+  {
+    id: 'addr-1',
+    fullName: 'John Doe',
+    phone: '+91 98765 43210',
+    addressLine1: '123 Street Name',
+    addressLine2: 'Apartment 4B',
+    city: 'Mumbai',
+    state: 'Maharashtra',
+    postalCode: '400001',
+    country: 'India',
+    isDefault: true,
+  },
+]
+
+export const mockOrders: Order[] = [
+  {
+    id: 'order-1',
+    orderNumber: 'MC-2024-001',
+    userId: 'user-1',
+    status: 'delivered',
+    currency: 'INR',
+    subtotal: 1798,
+    discountAmount: 0,
+    shippingAmount: 0,
+    taxAmount: 0,
+    totalAmount: 1798,
+    shippingAddress: mockAddresses[0],
+    billingAddress: mockAddresses[0],
+    items: [
+      {
+        id: 'item-1',
+        orderId: 'order-1',
+        variantId: 'var-1',
+        productName: 'Cipher Oversized Tee',
+        variantDescription: 'Black / L',
+        quantity: 2,
+        unitPrice: 899,
+        totalPrice: 1798,
+        discountAmount: 0,
+      },
+    ],
+    statusHistory: [
+      {
+        id: 'hist-1',
+        orderId: 'order-1',
+        toStatus: 'confirmed',
+        createdAt: '2024-08-01T10:00:00Z',
+      },
+      {
+        id: 'hist-2',
+        orderId: 'order-1',
+        fromStatus: 'confirmed',
+        toStatus: 'delivered',
+        createdAt: '2024-08-05T15:30:00Z',
+      },
+    ],
+    createdAt: '2024-08-01T10:00:00Z',
+    updatedAt: '2024-08-05T15:30:00Z',
+  },
+  {
+    id: 'order-2',
+    orderNumber: 'MC-2024-002',
+    userId: 'user-1',
+    status: 'shipped',
+    currency: 'INR',
+    subtotal: 1499,
+    discountAmount: 0,
+    shippingAmount: 0,
+    taxAmount: 0,
+    totalAmount: 1499,
+    shippingAddress: mockAddresses[0],
+    billingAddress: mockAddresses[0],
+    items: [
+      {
+        id: 'item-2',
+        orderId: 'order-2',
+        variantId: 'var-2',
+        productName: 'Night Archive Hoodie',
+        variantDescription: 'Burgundy / M',
+        quantity: 1,
+        unitPrice: 1499,
+        totalPrice: 1499,
+        discountAmount: 0,
+      },
+    ],
+    statusHistory: [
+      {
+        id: 'hist-3',
+        orderId: 'order-2',
+        toStatus: 'confirmed',
+        createdAt: '2024-09-10T09:00:00Z',
+      },
+      {
+        id: 'hist-4',
+        orderId: 'order-2',
+        fromStatus: 'confirmed',
+        toStatus: 'shipped',
+        createdAt: '2024-09-11T14:00:00Z',
+      },
+    ],
+    shipment: {
+      id: 'ship-1',
+      orderId: 'order-2',
+      provider: 'Delhivery',
+      trackingNumber: 'DLH123456789',
+      trackingUrl: 'https://www.delhivery.com/track/#/package/DLH123456789',
+      status: 'in_transit',
+      shippedAt: '2024-09-11T14:00:00Z',
+      estimatedDelivery: '2024-09-15',
+    },
+    createdAt: '2024-09-10T09:00:00Z',
+    updatedAt: '2024-09-11T14:00:00Z',
+  },
+]
