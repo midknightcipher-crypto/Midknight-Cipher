@@ -1,8 +1,10 @@
 import logging
 import sys
+from pathlib import Path
 from typing import Any
 from datetime import datetime
 import json
+from logging.handlers import RotatingFileHandler
 
 from app.core.config import settings
 
@@ -62,6 +64,26 @@ def setup_logging() -> None:
 
     console_handler.setFormatter(formatter)
     root_logger.addHandler(console_handler)
+
+    # File handler — writes to <backend>/logs/app.log by default.
+    # Path is resolved relative to the backend root (parent of the app package)
+    # so it works regardless of the current working directory.
+    if settings.LOG_FILE_ENABLED:
+        log_path = Path(settings.LOG_FILE_PATH)
+        if not log_path.is_absolute():
+            backend_root = Path(__file__).resolve().parents[2]
+            log_path = backend_root / log_path
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+
+        file_handler = RotatingFileHandler(
+            log_path,
+            maxBytes=settings.LOG_FILE_MAX_BYTES,
+            backupCount=settings.LOG_FILE_BACKUP_COUNT,
+            encoding="utf-8",
+        )
+        file_handler.setLevel(log_level)
+        file_handler.setFormatter(formatter)
+        root_logger.addHandler(file_handler)
 
     # Suppress noisy loggers
     logging.getLogger("uvicorn.access").setLevel(logging.WARNING)

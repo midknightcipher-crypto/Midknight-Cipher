@@ -59,6 +59,10 @@ class Settings(BaseSettings):
     # Logging
     LOG_LEVEL: str = "INFO"
     LOG_FORMAT: str = "json"
+    LOG_FILE_ENABLED: bool = True
+    LOG_FILE_PATH: str = "logs/app.log"
+    LOG_FILE_MAX_BYTES: int = 10 * 1024 * 1024  # 10 MB
+    LOG_FILE_BACKUP_COUNT: int = 5
 
     # Celery
     CELERY_BROKER_URL: str = "redis://localhost:6379/1"

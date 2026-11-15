@@ -45,8 +45,8 @@ class Address(Base, TimestampMixin):
 
     # Relationships
     user = relationship("User", back_populates="addresses")
-    shipping_orders = relationship("Order", foreign_keys="[shipping_address_id]", back_populates="shipping_address")
-    billing_orders = relationship("Order", foreign_keys="[billing_address_id]", back_populates="billing_address")
+    shipping_orders = relationship("Order", foreign_keys="Order.shipping_address_id", back_populates="shipping_address")
+    billing_orders = relationship("Order", foreign_keys="Order.billing_address_id", back_populates="billing_address")
 
 
 class RefreshToken(Base, TimestampMixin):

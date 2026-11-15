@@ -7,7 +7,12 @@ from app.core.security import (
     create_refresh_token,
     decode_token,
 )
-from app.core.deps import get_current_user_id, get_optional_user_id, require_admin
+from app.core.deps import (
+    get_current_user_id,
+    get_current_user_id_required,
+    get_current_user,
+    get_current_admin_user,
+)
 from app.core.logging import setup_logging, get_logger
 
 __all__ = [
@@ -22,8 +27,9 @@ __all__ = [
     "create_refresh_token",
     "decode_token",
     "get_current_user_id",
-    "get_optional_user_id",
-    "require_admin",
+    "get_current_user_id_required",
+    "get_current_user",
+    "get_current_admin_user",
     "setup_logging",
     "get_logger",
 ]

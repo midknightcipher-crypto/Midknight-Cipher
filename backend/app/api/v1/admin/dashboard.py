@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy import func, and_
 from datetime import datetime, timedelta
 
-from app.core.deps import get_db
+from app.core.deps import get_db, get_current_admin_user
 from app.modules.auth.models import User
 from app.modules.catalog.models import Product
 from app.modules.orders.models import Order, Payment, OrderStatus, PaymentStatus

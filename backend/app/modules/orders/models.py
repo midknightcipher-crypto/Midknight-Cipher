@@ -1,6 +1,7 @@
 """
 Orders domain models
 """
+from enum import Enum
 from sqlalchemy import Column, String, Boolean, ForeignKey, Numeric, Enum as SQLEnum, DateTime, Index, Text, Integer
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
@@ -8,7 +9,7 @@ from sqlalchemy.orm import relationship
 from app.db.base import Base, TimestampMixin
 
 
-class OrderStatus(str, SQLEnum):
+class OrderStatus(str, Enum):
     PENDING_PAYMENT = "pending_payment"
     PAID = "paid"
     CONFIRMED = "confirmed"
@@ -24,7 +25,12 @@ class Order(Base, TimestampMixin):
 
     order_number = Column(String(50), unique=True, nullable=False, index=True)
     user_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True)  # Nullable for guest orders
-    status = Column(OrderStatus, default=OrderStatus.PENDING_PAYMENT, nullable=False, index=True)
+    status = Column(
+        SQLEnum(OrderStatus, native_enum=False, length=50, values_callable=lambda x: [e.value for e in x]),
+        default=OrderStatus.PENDING_PAYMENT,
+        nullable=False,
+        index=True,
+    )
     currency = Column(String(3), default="INR", nullable=False)
     subtotal = Column(Numeric(10, 2), nullable=False)
     discount_amount = Column(Numeric(10, 2), default=0, nullable=False)
@@ -77,7 +83,7 @@ class OrderStatusHistory(Base, TimestampMixin):
     order = relationship("Order", back_populates="status_history")
 
 
-class ShipmentStatus(str, SQLEnum):
+class ShipmentStatus(str, Enum):
     PENDING = "pending"
     PICKED_UP = "picked_up"
     IN_TRANSIT = "in_transit"
@@ -93,7 +99,11 @@ class Shipment(Base, TimestampMixin):
     provider = Column(String(100))
     tracking_number = Column(String(255), unique=True, nullable=False, index=True)
     tracking_url = Column(String(500))
-    status = Column(ShipmentStatus, default=ShipmentStatus.PENDING, nullable=False)
+    status = Column(
+        SQLEnum(ShipmentStatus, native_enum=False, length=50, values_callable=lambda x: [e.value for e in x]),
+        default=ShipmentStatus.PENDING,
+        nullable=False,
+    )
     shipped_at = Column(DateTime(timezone=True))
     estimated_delivery = Column(String(50))
     delivered_at = Column(DateTime(timezone=True))
@@ -102,7 +112,7 @@ class Shipment(Base, TimestampMixin):
     order = relationship("Order", back_populates="shipment")
 
 
-class PaymentStatus(str, SQLEnum):
+class PaymentStatus(str, Enum):
     PENDING = "pending"
     COMPLETED = "completed"
     FAILED = "failed"
@@ -116,7 +126,12 @@ class Payment(Base, TimestampMixin):
     provider = Column(String(50), nullable=False)  # razorpay, stripe, etc.
     amount = Column(Numeric(10, 2), nullable=False)
     currency = Column(String(3), default="INR", nullable=False)
-    status = Column(PaymentStatus, default=PaymentStatus.PENDING, nullable=False, index=True)
+    status = Column(
+        SQLEnum(PaymentStatus, native_enum=False, length=50, values_callable=lambda x: [e.value for e in x]),
+        default=PaymentStatus.PENDING,
+        nullable=False,
+        index=True,
+    )
     transaction_id = Column(String(255), unique=True, nullable=False, index=True)
     provider_metadata = Column(String(1000))  # JSON string for provider-specific data
 
