@@ -20,19 +20,20 @@ export function ProductCard({ product, variant }: ProductCardProps) {
   const addToWishlist = useAddToWishlist()
   const removeFromWishlist = useRemoveFromWishlist()
 
-  const primaryVariant = variant || product.variants[0]
-  const primaryImage = product.images.find(img => img.isPrimary) || product.images[0]
-  const hoverImage = product.images.length > 1 ? product.images[1] : null
+  const primaryVariant = variant || product.variants?.[0]
+  const primaryImage = product.images?.find(img => img.isPrimary) || product.images?.[0]
+  const hoverImage = product.images && product.images.length > 1 ? product.images[1] : null
 
-  const hasDiscount = Boolean(primaryVariant.compareAtPrice && primaryVariant.compareAtPrice > primaryVariant.price)
+  const hasDiscount = Boolean(primaryVariant?.compareAtPrice && primaryVariant.compareAtPrice > primaryVariant.price)
   const discountPercent = hasDiscount
-    ? Math.round(((primaryVariant.compareAtPrice! - primaryVariant.price) / primaryVariant.compareAtPrice!) * 100)
+    ? Math.round(((primaryVariant!.compareAtPrice! - primaryVariant!.price) / primaryVariant!.compareAtPrice!) * 100)
     : 0
 
   const isWishlisted = isInWishlist(product.id)
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault()
+    if (!primaryVariant) return
     addItem(primaryVariant, product, 1)
     openCart()
   }
@@ -106,17 +107,17 @@ export function ProductCard({ product, variant }: ProductCardProps) {
           <button
             onClick={handleAddToCart}
             className="absolute bottom-4 left-4 right-4 p-4 bg-foreground text-background font-semibold text-sm rounded-lg opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 hover:bg-accent hover:scale-105 flex items-center justify-center gap-2 z-10"
-            disabled={primaryVariant.stockStatus === 'out_of_stock'}
+            disabled={!primaryVariant || primaryVariant.stockStatus === 'out_of_stock'}
           >
             <ShoppingBag className="h-4 w-4" />
-            {primaryVariant.stockStatus === 'out_of_stock' ? 'SOLD OUT' : 'ADD TO BAG'}
+            {!primaryVariant || primaryVariant.stockStatus === 'out_of_stock' ? 'SOLD OUT' : 'ADD TO BAG'}
           </button>
         </div>
 
         {/* Product Info */}
         <div className="p-5 space-y-3">
           {/* Color Variants */}
-          {product.variants.length > 0 && (
+          {product.variants && product.variants.length > 0 && (
             <div className="flex gap-2">
               {Array.from(new Set(product.variants.map(v => v.color))).slice(0, 5).map((color, index) => (
                 <div
@@ -146,7 +147,7 @@ export function ProductCard({ product, variant }: ProductCardProps) {
 
           {/* Price */}
           <div className="flex items-center gap-3">
-            <span className="text-price text-lg">₹{primaryVariant.price.toLocaleString()}</span>
+            <span className="text-price text-lg">₹{(primaryVariant?.price ?? 0).toLocaleString()}</span>
             {hasDiscount && (
               <span className="text-price-compare">
                 ₹{primaryVariant.compareAtPrice?.toLocaleString()}

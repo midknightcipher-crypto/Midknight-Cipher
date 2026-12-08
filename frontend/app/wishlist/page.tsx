@@ -1,19 +1,15 @@
 'use client';
 
 import { useWishlist } from '@/hooks/use-wishlist';
-import { useWishlistStore } from '@/stores/wishlist-store';
 import { useProducts } from '@/hooks/use-products';
 import { ProductCard } from '@/components/product/product-card';
 import { Loader2 } from 'lucide-react';
 
 export default function WishlistPage() {
   const { data: wishlist, isLoading } = useWishlist();
-  const wishlistStore = useWishlistStore();
   const productIds = wishlist?.map((item) => item.product_id) || [];
 
-  const { data: products, isLoading: productsLoading } = useProducts({
-    ids: productIds,
-  });
+  const { data: products, isLoading: productsLoading } = useProducts();
 
   if (isLoading || productsLoading) {
     return (
@@ -23,9 +19,9 @@ export default function WishlistPage() {
     );
   }
 
-  const wishlistProducts = products?.items?.filter((p: any) =>
-    wishlistStore.isInWishlist(p.id)
-  ) || [];
+  const wishlistProducts = (products || []).filter((p) =>
+    productIds.includes(p.id)
+  );
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -40,7 +36,7 @@ export default function WishlistPage() {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {wishlistProducts.map((product: any) => (
+          {wishlistProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>

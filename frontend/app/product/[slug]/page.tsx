@@ -28,7 +28,7 @@ export default function ProductDetailPage() {
 
         <div>
           <h1 className="text-heading mb-4">{product.name}</h1>
-          <p className="text-2xl mb-6">₹{parseFloat(product.variants[0]?.price || 0).toLocaleString()}</p>
+          <p className="text-2xl mb-6">₹{Number(product.variants[0]?.price || 0).toLocaleString()}</p>
           <p className="text-body mb-8">{product.description}</p>
 
           <div className="space-y-4">
@@ -36,7 +36,7 @@ export default function ProductDetailPage() {
             {product.variants.map((variant) => (
               <div key={variant.id} className="flex items-center justify-between p-4 border border-border rounded">
                 <span>{variant.color} - {variant.size}</span>
-                <span>₹{parseFloat(variant.price).toLocaleString()}</span>
+                <span>₹{Number(variant.price).toLocaleString()}</span>
               </div>
             ))}
           </div>

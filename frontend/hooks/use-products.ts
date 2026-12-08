@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { productsApi, type Product, type ProductDetail, type ProductListParams } from '@/lib/api/catalog'
+import { productsApi, type ProductListParams } from '@/lib/api/catalog'
 
 export const useProducts = (params?: ProductListParams) => {
   return useQuery({

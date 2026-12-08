@@ -10,7 +10,7 @@ from app.schemas.catalog import ProductResponse, ProductDetailResponse, ProductL
 router = APIRouter()
 
 
-@router.get("/", response_model=list[ProductResponse])
+@router.get("/", response_model=list[ProductDetailResponse])
 async def list_products(
     category_id: Optional[UUID] = None,
     is_active: Optional[bool] = True,
@@ -53,7 +53,7 @@ async def list_products(
     return products
 
 
-@router.get("/featured", response_model=list[ProductResponse])
+@router.get("/featured", response_model=list[ProductDetailResponse])
 async def get_featured_products(
     limit: int = 10,
     db: Session = Depends(get_db)
@@ -68,7 +68,7 @@ async def get_featured_products(
     return products
 
 
-@router.get("/new-arrivals", response_model=list[ProductResponse])
+@router.get("/new-arrivals", response_model=list[ProductDetailResponse])
 async def get_new_products(
     limit: int = 10,
     db: Session = Depends(get_db)
@@ -83,7 +83,7 @@ async def get_new_products(
     return products
 
 
-@router.get("/bestsellers", response_model=list[ProductResponse])
+@router.get("/bestsellers", response_model=list[ProductDetailResponse])
 async def get_bestsellers(
     limit: int = 10,
     db: Session = Depends(get_db)
