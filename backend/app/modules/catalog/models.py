@@ -77,7 +77,7 @@ class Product(Base, TimestampMixin):
     base_garment = relationship("BaseGarment")
     design = relationship("Design")
     variants = relationship("ProductVariant", back_populates="product", cascade="all, delete-orphan")
-    images = relationship("ProductImage", back_populates="product", cascade="all, delete-orphan")
+    images = relationship("ProductImage", back_populates="product", cascade="all, delete-orphan", order_by="ProductImage.sort_order")
     collection_products = relationship("CollectionProduct", back_populates="product", cascade="all, delete-orphan")
     reviews = relationship("ProductReview", back_populates="product", cascade="all, delete-orphan")
 

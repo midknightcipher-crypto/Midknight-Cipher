@@ -12,10 +12,12 @@ from app.core.config import settings
 from app.db.base import Base
 
 # Import all domain models for metadata discovery
+# Use the actual module locations (not commerce duplicates)
 from app.modules.auth.models import User, Address, RefreshToken
 from app.modules.catalog.models import Category, Collection, BaseGarment, Design, Product, ProductImage, ProductVariant, CollectionProduct
 from app.modules.inventory.models import Inventory
-from app.modules.commerce.models import Cart, CartItem, Wishlist, WishlistItem
+from app.modules.cart.models import Cart, CartItem
+from app.modules.wishlist.models import Wishlist
 from app.modules.orders.models import Order, OrderItem, OrderStatusHistory, Shipment, Payment, PaymentTransaction
 
 # this is the Alembic Config object, which provides

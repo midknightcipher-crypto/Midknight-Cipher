@@ -12,10 +12,18 @@ class User(Base, TimestampMixin):
     __tablename__ = "users"
 
     email = Column(String(255), unique=True, nullable=False, index=True)
-    password_hash = Column(String(255), nullable=False)
+    password_hash = Column(String(255), nullable=True)  # Nullable for passwordless auth
     first_name = Column(String(100))
     last_name = Column(String(100))
     phone = Column(String(20))
+    phone_otp = Column(String(6))
+    phone_otp_expires_at = Column(DateTime(timezone=True))
+    phone_verified = Column(Boolean, default=False, nullable=False)
+    email_otp = Column(String(6))
+    email_otp_expires_at = Column(DateTime(timezone=True))
+    email_verified = Column(Boolean, default=False, nullable=False)
+    auth_provider = Column(String(50), default="email")  # email, google, apple, etc.
+    auth_provider_id = Column(String(255))  # OAuth user ID
     is_verified = Column(Boolean, default=False, nullable=False)
     is_admin = Column(Boolean, default=False, nullable=False, index=True)
 

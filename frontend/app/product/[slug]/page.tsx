@@ -3,10 +3,21 @@
 import { useProductBySlug } from '@/hooks/use-products'
 import { useParams } from 'next/navigation'
 import { ProductReviews } from '@/components/product/product-reviews'
+import { useEffect } from 'react'
 
 export default function ProductDetailPage() {
   const params = useParams()
   const { data: product, isLoading, error } = useProductBySlug(params.slug as string)
+
+  // Save to recently viewed
+  useEffect(() => {
+    if (product) {
+      const stored = localStorage.getItem('recentlyViewed')
+      const recentlyViewed = stored ? JSON.parse(stored) : []
+      const updated = [product.id, ...recentlyViewed.filter((id: string) => id !== product.id)].slice(0, 10)
+      localStorage.setItem('recentlyViewed', JSON.stringify(updated))
+    }
+  }, [product])
 
   if (isLoading) return <div className="container-custom py-20">Loading...</div>
   if (error) return <div className="container-custom py-20">Error loading product</div>
@@ -19,8 +30,8 @@ export default function ProductDetailPage() {
           {product.images.map((image) => (
             <img
               key={image.id}
-              src={image.image_url}
-              alt={image.alt_text || product.name}
+              src={image.imageUrl}
+              alt={image.altText || product.name}
               className="w-full rounded-lg"
             />
           ))}

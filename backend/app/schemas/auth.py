@@ -19,12 +19,14 @@ class UserBase(BaseSchema):
 
 class UserCreate(UserBase):
     """Schema for user registration"""
-    password: str = Field(..., min_length=8, max_length=128)
+    password: Optional[str] = Field(None, min_length=8, max_length=128)
     
     @field_validator('password')
     @classmethod
-    def validate_password(cls, v: str) -> str:
-        """Validate password strength"""
+    def validate_password(cls, v: Optional[str]) -> Optional[str]:
+        """Validate password strength if provided"""
+        if v is None:
+            return v
         if not any(c.isupper() for c in v):
             raise ValueError('Password must contain at least one uppercase letter')
         if not any(c.islower() for c in v):
@@ -99,3 +101,63 @@ class ResetPasswordRequest(BaseSchema):
 class VerifyEmailRequest(BaseSchema):
     """Schema for email verification request"""
     token: str
+
+
+class SendOtpRequest(BaseSchema):
+    """Schema for sending OTP to phone"""
+    phone: str = Field(..., min_length=10, max_length=20)
+
+
+class VerifyOtpRequest(BaseSchema):
+    """Schema for verifying OTP"""
+    phone: str = Field(..., min_length=10, max_length=20)
+    otp: str = Field(..., min_length=6, max_length=6)
+
+
+class LoginWithOtpRequest(BaseSchema):
+    """Schema for login with OTP"""
+    phone: str = Field(..., min_length=10, max_length=20)
+    otp: str = Field(..., min_length=6, max_length=6)
+
+
+class SendEmailOtpRequest(BaseSchema):
+    """Schema for sending OTP to email"""
+    email: EmailStr
+
+
+class VerifyEmailOtpRequest(BaseSchema):
+    """Schema for verifying email OTP"""
+    email: EmailStr
+    otp: str = Field(..., min_length=6, max_length=6)
+
+
+class LoginWithEmailOtpRequest(BaseSchema):
+    """Schema for login with email OTP"""
+    email: EmailStr
+    otp: str = Field(..., min_length=6, max_length=6)
+
+
+class RegisterWithOtpRequest(BaseSchema):
+    """Schema for passwordless registration with email or phone OTP"""
+    email: Optional[EmailStr] = None
+    phone: Optional[str] = Field(None, min_length=10, max_length=20)
+    first_name: Optional[str] = Field(None, max_length=100)
+    last_name: Optional[str] = Field(None, max_length=100)
+    otp: str = Field(..., min_length=6, max_length=6)
+    auth_method: str = Field(default="email")  # email or phone
+
+
+class OAuthCallbackRequest(BaseSchema):
+    """Schema for OAuth callback"""
+    provider: str = Field(..., description="OAuth provider: google, apple, etc.")
+    code: str = Field(..., description="OAuth authorization code")
+    redirect_uri: Optional[str] = None
+
+
+class OAuthRegisterRequest(BaseSchema):
+    """Schema for completing OAuth registration with additional info"""
+    provider: str
+    provider_user_id: str
+    email: EmailStr
+    first_name: Optional[str] = None
+    last_name: Optional[str] = None

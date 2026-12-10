@@ -12,10 +12,26 @@ export default function CollectionPage() {
   if (!collection) return <div className="container-custom py-20">Collection not found</div>
 
   return (
-    <div className="container-custom py-20">
-      <h1 className="text-heading mb-4">{collection.name}</h1>
-      <p className="text-body mb-12">{collection.description}</p>
-      <p className="text-muted">Collection products would be displayed here</p>
-    </div>
+    <>
+      {/* Hero Section */}
+      <div className="relative h-[50vh] min-h-[400px] bg-muted">
+        <img
+          src="https://images.unsplash.com/photo-1520256862855-39db508080b6?w=1920&q=80"
+          alt={collection.name}
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="text-center text-white max-w-2xl px-4">
+            <h1 className="text-display mb-4">{collection.name}</h1>
+            <p className="text-xl md:text-2xl font-light">{collection.description}</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="container-custom py-20">
+        <p className="text-muted">Collection products would be displayed here</p>
+      </div>
+    </>
   )
 }

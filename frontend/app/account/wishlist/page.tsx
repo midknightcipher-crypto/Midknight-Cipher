@@ -1,10 +1,23 @@
 import { ProductCard } from '@/components/product/product-card'
 import { EmptyWishlist } from '@/components/ui/empty-state'
-import { mockProducts } from '@/data/mock-products'
+import { useWishlist } from '@/hooks/use-wishlist'
+import { useProducts } from '@/hooks/use-products'
+import { Loader2 } from 'lucide-react'
 
 export default function WishlistPage() {
-  // Mock wishlist - in real app this would come from backend
-  const wishlistProducts = mockProducts.slice(0, 3)
+  const { data: wishlist, isLoading } = useWishlist()
+  const productIds = wishlist?.map((item) => item.product_id) || []
+  const { data: products = [] } = useProducts()
+
+  if (isLoading) {
+    return (
+      <div className="flex justify-center items-center min-h-screen">
+        <Loader2 className="animate-spin h-8 w-8" />
+      </div>
+    )
+  }
+
+  const wishlistProducts = products.filter((p) => productIds.includes(p.id))
 
   return (
     <div className="section">

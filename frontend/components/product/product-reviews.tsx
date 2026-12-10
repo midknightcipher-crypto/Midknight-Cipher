@@ -2,7 +2,7 @@
 
 import { useProductReviews, useCreateReview } from '@/hooks/use-reviews';
 import { useState } from 'react';
-import { Star } from 'lucide-react';
+import { Star, Camera, X } from 'lucide-react';
 
 interface ProductReviewsProps {
   productId: string;
@@ -13,10 +13,32 @@ export function ProductReviews({ productId }: ProductReviewsProps) {
   const createReview = useCreateReview();
   const [showForm, setShowForm] = useState(false);
   const [rating, setRating] = useState(5);
+  const [images, setImages] = useState<string[]>([]);
   const [formData, setFormData] = useState({
     title: '',
     comment: '',
   });
+
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (files) {
+      const newImages: string[] = [];
+      Array.from(files).forEach((file) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          newImages.push(reader.result as string);
+          if (newImages.length === files.length) {
+            setImages([...images, ...newImages]);
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+  };
+
+  const removeImage = (index: number) => {
+    setImages(images.filter((_, i) => i !== index));
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -24,10 +46,12 @@ export function ProductReviews({ productId }: ProductReviewsProps) {
       product_id: productId,
       rating,
       ...formData,
+      images,
     });
     setShowForm(false);
     setFormData({ title: '', comment: '' });
     setRating(5);
+    setImages([]);
   };
 
   if (isLoading) {
@@ -87,6 +111,45 @@ export function ProductReviews({ productId }: ProductReviewsProps) {
               onChange={(e) => setFormData({ ...formData, comment: e.target.value })}
               className="w-full border p-2 rounded h-32"
             />
+            <div>
+              <label className="block mb-2">Add Photos (Optional)</label>
+              <div className="space-y-3">
+                <div className="flex items-center gap-4">
+                  <label className="flex items-center gap-2 px-4 py-2 border rounded cursor-pointer hover:bg-gray-100">
+                    <Camera className="h-4 w-4" />
+                    Upload Photos
+                    <input
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      onChange={handleImageUpload}
+                      className="hidden"
+                    />
+                  </label>
+                  <span className="text-sm text-gray-500">JPG, PNG up to 5MB</span>
+                </div>
+                {images.length > 0 && (
+                  <div className="flex gap-2 flex-wrap">
+                    {images.map((image, index) => (
+                      <div key={index} className="relative">
+                        <img
+                          src={image}
+                          alt={`Review image ${index + 1}`}
+                          className="w-20 h-20 object-cover rounded"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => removeImage(index)}
+                          className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1 hover:bg-red-600"
+                        >
+                          <X className="h-3 w-3" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
             <div className="flex gap-2">
               <button type="submit" className="px-4 py-2 bg-black text-white rounded">
                 Submit Review
@@ -126,6 +189,18 @@ export function ProductReviews({ productId }: ProductReviewsProps) {
               </div>
               {review.title && <h4 className="font-semibold">{review.title}</h4>}
               <p className="text-gray-600 mt-1">{review.comment}</p>
+              {review.images && review.images.length > 0 && (
+                <div className="flex gap-2 mt-3 flex-wrap">
+                  {review.images.map((image, index) => (
+                    <img
+                      key={index}
+                      src={image}
+                      alt={`Review image ${index + 1}`}
+                      className="w-20 h-20 object-cover rounded"
+                    />
+                  ))}
+                </div>
+              )}
               <p className="text-sm text-gray-400 mt-2">
                 {new Date(review.created_at).toLocaleDateString()}
               </p>

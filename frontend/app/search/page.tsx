@@ -6,17 +6,17 @@ import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { ProductCard } from '@/components/product/product-card'
 import { EmptySearch } from '@/components/ui/empty-state'
-import { mockProducts } from '@/data/mock-products'
+import { useProducts } from '@/hooks/use-products'
 
 export default function SearchPage() {
   const [query, setQuery] = useState('')
   const [recentSearches, setRecentSearches] = useState<string[]>(['oversized tee', 'hoodie', 'winter'])
   const [suggestedSearches] = useState<string[]>(['graphic t-shirts', 'oversized', 'hoodies', 'winter collection', 'new drop'])
 
-  const filteredProducts = mockProducts.filter(product =>
-    product.name.toLowerCase().includes(query.toLowerCase()) ||
-    product.description?.toLowerCase().includes(query.toLowerCase())
-  )
+  const { data: products = [], isLoading } = useProducts({
+    search: query || undefined,
+    limit: query ? 50 : 4,
+  })
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
@@ -35,47 +35,69 @@ export default function SearchPage() {
   }
 
   return (
-    <div className="section">
-      <div className="container-custom">
-        {/* Search Header */}
-        <div className="mb-8">
-          <h1 className="text-heading mb-4">Search</h1>
-          <form onSubmit={handleSearch} className="relative">
-            <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-            <Input
-              type="text"
-              placeholder="Search products, collections, designs..."
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              className="pl-10 pr-10 h-12 text-base"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2"
-              >
-                <X className="h-5 w-5 text-muted-foreground" />
-              </button>
-            )}
-          </form>
+    <>
+      {/* Hero Section */}
+      <div className="relative h-[40vh] min-h-[300px] bg-muted">
+        <img
+          src="https://images.unsplash.com/photo-1550263112-589fbc918884?w=1920&q=80"
+          alt="Search"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="text-center text-white max-w-2xl px-4">
+            <h1 className="text-display mb-4">SEARCH</h1>
+            <p className="text-xl md:text-2xl font-light">Find exactly what you're looking for</p>
+          </div>
         </div>
+      </div>
+
+      <div className="section">
+        <div className="container-custom">
+          {/* Search Header */}
+          <div className="mb-8">
+            <form onSubmit={handleSearch} className="relative">
+              <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+              <Input
+                type="text"
+                placeholder="Search products, collections, designs..."
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                className="pl-10 pr-10 h-12 text-base"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery('')}
+                  className="absolute right-3 top-1/2 -translate-y-1/2"
+                >
+                  <X className="h-5 w-5 text-muted-foreground" />
+                </button>
+              )}
+            </form>
+          </div>
 
         {/* Search Results */}
         {query ? (
           <div>
-            <p className="text-body mb-6">
-              {filteredProducts.length} {filteredProducts.length === 1 ? 'result' : 'results'} for &quot;{query}&quot;
-            </p>
-
-            {filteredProducts.length > 0 ? (
-              <div className="grid-products">
-                {filteredProducts.map((product) => (
-                  <ProductCard key={product.id} product={product} />
-                ))}
-              </div>
+            {isLoading ? (
+              <p className="text-body">Searching...</p>
             ) : (
-              <EmptySearch />
+              <>
+                <p className="text-body mb-6">
+                  {products.length} {products.length === 1 ? 'result' : 'results'} for &quot;{query}&quot;
+                </p>
+
+                {products.length > 0 ? (
+                  <div className="grid-products">
+                    {products.map((product) => (
+                      <ProductCard key={product.id} product={product} />
+                    ))}
+                  </div>
+                ) : (
+                  <EmptySearch />
+                )}
+              </>
             )}
           </div>
         ) : (
@@ -126,7 +148,7 @@ export default function SearchPage() {
             <div>
               <h2 className="text-lg font-semibold mb-4">Popular Products</h2>
               <div className="grid-products">
-                {mockProducts.slice(0, 4).map((product) => (
+                {products.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}
               </div>
@@ -135,5 +157,6 @@ export default function SearchPage() {
         )}
       </div>
     </div>
+    </>
   )
 }

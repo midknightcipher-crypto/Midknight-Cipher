@@ -1,13 +1,15 @@
 'use client'
 
 import Link from 'next/link'
-import { Heart, ShoppingBag } from 'lucide-react'
+import { Heart, ShoppingBag, Eye, Flame } from 'lucide-react'
 import { Product, ProductVariant } from '@/types'
 import { useCartStore } from '@/stores/cart-store'
 import { useWishlistStore } from '@/stores/wishlist-store'
 import { useAddToWishlist, useRemoveFromWishlist } from '@/hooks/use-wishlist'
+import { useAuthGuard } from '@/hooks/use-auth-guard'
 import { Button } from '@/components/ui/button'
 import { ImagePlaceholder } from '@/components/ui/image-placeholder'
+import { useState, useEffect } from 'react'
 
 interface ProductCardProps {
   product: Product
@@ -19,6 +21,7 @@ export function ProductCard({ product, variant }: ProductCardProps) {
   const { isInWishlist } = useWishlistStore()
   const addToWishlist = useAddToWishlist()
   const removeFromWishlist = useRemoveFromWishlist()
+  const [liveViewers, setLiveViewers] = useState(Math.floor(Math.random() * 20) + 5)
 
   const primaryVariant = variant || product.variants?.[0]
   const primaryImage = product.images?.find(img => img.isPrimary) || product.images?.[0]
@@ -31,6 +34,14 @@ export function ProductCard({ product, variant }: ProductCardProps) {
 
   const isWishlisted = isInWishlist(product.id)
 
+  // Simulate live viewers changing
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setLiveViewers(prev => Math.max(2, prev + Math.floor(Math.random() * 5) - 2))
+    }, 8000)
+    return () => clearInterval(interval)
+  }, [])
+
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault()
     if (!primaryVariant) return
@@ -38,8 +49,9 @@ export function ProductCard({ product, variant }: ProductCardProps) {
     openCart()
   }
 
-  const handleWishlist = async (e: React.MouseEvent) => {
-    e.preventDefault()
+  const { requireAuth } = useAuthGuard()
+
+  const handleWishlist = async () => {
     if (isWishlisted) {
       await removeFromWishlist.mutateAsync(product.id)
     } else {
@@ -79,7 +91,7 @@ export function ProductCard({ product, variant }: ProductCardProps) {
           {/* Badges */}
           <div className="absolute top-3 left-3 flex flex-col gap-2 z-10">
             {product.isNew && (
-              <span className="badge badge-new text-xs font-semibold">NEW</span>
+              <span className="badge badge-new text-xs font-semibold animate-pulse">NEW</span>
             )}
             {product.isBestseller && (
               <span className="badge badge-limited text-xs font-semibold">BESTSELLER</span>
@@ -92,9 +104,15 @@ export function ProductCard({ product, variant }: ProductCardProps) {
             )}
           </div>
 
+          {/* Live Viewers Indicator */}
+          <div className="absolute bottom-4 left-3 flex items-center gap-1.5 bg-background/90 backdrop-blur-md px-2 py-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
+            <Eye className="h-3 w-3 text-accent" />
+            <span className="text-xs font-medium text-foreground">{liveViewers}</span>
+          </div>
+
           {/* Wishlist Button */}
           <button
-            onClick={handleWishlist}
+            onClick={(e) => { e.preventDefault(); e.stopPropagation(); requireAuth(handleWishlist) }}
             className="absolute top-3 right-3 p-2.5 bg-background/90 backdrop-blur-md rounded-full hover:bg-background transition-all duration-300 opacity-0 group-hover:opacity-100 hover:scale-110 z-10"
             aria-label="Add to wishlist"
           >

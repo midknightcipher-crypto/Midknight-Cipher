@@ -5,6 +5,7 @@ import { Product, ProductVariant, Size } from '@/types'
 import { Button } from '@/components/ui/button'
 import { ShoppingBag, Heart, Truck, Shield, RotateCcw, Ruler } from 'lucide-react'
 import { useCartStore } from '@/stores/cart-store'
+import { useAuthGuard } from '@/hooks/use-auth-guard'
 import { SizeSelector } from './size-selector'
 import { ColorSelector } from './color-selector'
 
@@ -22,6 +23,7 @@ export function ProductInfo({ product }: ProductInfoProps) {
   const [sizeError, setSizeError] = useState(false)
 
   const { addItem, openCart } = useCartStore()
+  const { requireAuth } = useAuthGuard()
 
   const availableSizes: Size[] = ['XS', 'S', 'M', 'L', 'XL', 'XXL']
   const colorVariants = product.variants.filter(v => !selectedColor || v.color === selectedColor)
@@ -41,8 +43,10 @@ export function ProductInfo({ product }: ProductInfoProps) {
     }
     if (!selectedVariant || selectedVariant.stockStatus === 'out_of_stock') return
     setSizeError(false)
-    addItem(selectedVariant, product, quantity)
-    openCart()
+    requireAuth(() => {
+      addItem(selectedVariant, product, quantity)
+      openCart()
+    })
   }
 
   const handleBuyNow = () => {
@@ -52,9 +56,10 @@ export function ProductInfo({ product }: ProductInfoProps) {
     }
     if (!selectedVariant || selectedVariant.stockStatus === 'out_of_stock') return
     setSizeError(false)
-    addItem(selectedVariant, product, quantity)
-    // Navigate to checkout
-    window.location.href = '/checkout'
+    requireAuth(() => {
+      addItem(selectedVariant, product, quantity)
+      window.location.href = '/checkout'
+    })
   }
 
   const handleWishlist = () => {

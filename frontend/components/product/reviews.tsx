@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Star, ThumbsUp, Camera } from 'lucide-react'
+import { Star, ThumbsUp, Camera, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Review, ReviewSummary } from '@/types'
@@ -14,9 +14,31 @@ interface ReviewsProps {
 
 export function Reviews({ productId, reviews, summary }: ReviewsProps) {
   const [showReviewForm, setShowReviewForm] = useState(false)
+  const [uploadedImages, setUploadedImages] = useState<string[]>([])
 
   const averageRating = summary?.averageRating || 0
   const totalReviews = summary?.totalReviews || reviews.length
+
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files
+    if (files) {
+      const newImages: string[] = []
+      Array.from(files).forEach((file) => {
+        const reader = new FileReader()
+        reader.onloadend = () => {
+          newImages.push(reader.result as string)
+          if (newImages.length === files.length) {
+            setUploadedImages([...uploadedImages, ...newImages])
+          }
+        }
+        reader.readAsDataURL(file)
+      })
+    }
+  }
+
+  const removeUploadedImage = (index: number) => {
+    setUploadedImages(uploadedImages.filter((_, i) => i !== index))
+  }
 
   const renderStars = (rating: number, size = 'sm') => {
     const starSize = size === 'sm' ? 'h-4 w-4' : 'h-5 w-5'
@@ -104,12 +126,41 @@ export function Reviews({ productId, reviews, summary }: ReviewsProps) {
             </div>
             <div>
               <label className="text-sm font-medium mb-2 block">Add Photos (Optional)</label>
-              <div className="flex items-center gap-4">
-                <Button variant="outline" size="sm">
-                  <Camera className="h-4 w-4 mr-2" />
-                  Upload Photos
-                </Button>
-                <span className="text-sm text-muted-foreground">JPG, PNG up to 5MB</span>
+              <div className="space-y-3">
+                <div className="flex items-center gap-4">
+                  <label className="flex items-center gap-2 px-4 py-2 border rounded cursor-pointer hover:bg-accent/10">
+                    <Camera className="h-4 w-4" />
+                    Upload Photos
+                    <input
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      onChange={handleImageUpload}
+                      className="hidden"
+                    />
+                  </label>
+                  <span className="text-sm text-muted-foreground">JPG, PNG up to 5MB</span>
+                </div>
+                {uploadedImages.length > 0 && (
+                  <div className="flex gap-2 flex-wrap">
+                    {uploadedImages.map((image, index) => (
+                      <div key={index} className="relative">
+                        <img
+                          src={image}
+                          alt={`Upload ${index + 1}`}
+                          className="w-20 h-20 object-cover rounded-sm"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => removeUploadedImage(index)}
+                          className="absolute -top-2 -right-2 bg-destructive text-white rounded-full p-1 hover:bg-destructive/90"
+                        >
+                          <X className="h-3 w-3" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
             <Button>Submit Review</Button>
@@ -151,7 +202,7 @@ export function Reviews({ productId, reviews, summary }: ReviewsProps) {
               <p className="text-sm text-muted-foreground mb-4">{review.content}</p>
 
               {review.images && review.images.length > 0 && (
-                <div className="flex gap-2 mb-4">
+                <div className="flex gap-2 mb-4 flex-wrap">
                   {review.images.map((image) => (
                     <img
                       key={image.id}

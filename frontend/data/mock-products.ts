@@ -109,11 +109,22 @@ const createMockVariants = (productId: string, basePrice: number, fitType: 'over
 }
 
 const createMockImages = (productId: string): ProductImage[] => {
+  const tshirtImages = [
+    'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&h=800&fit=crop',
+    'https://images.unsplash.com/photo-1622445275576-721325763afe?w=600&h=800&fit=crop',
+    'https://images.unsplash.com/photo-1618519764620-7403abdbdfe9?w=600&h=800&fit=crop',
+  ]
+  const hoodieImages = [
+    'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&h=800&fit=crop',
+    'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=600&h=800&fit=crop',
+    'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&h=800&fit=crop',
+  ]
+  const images = productId.includes('hoodie') ? hoodieImages : tshirtImages
   return [
     {
       id: `img-${productId}-1`,
       productId,
-      imageUrl: `/api/placeholder/600/800?text=${productId}`,
+      imageUrl: images[0],
       altText: `Product ${productId} front view`,
       sortOrder: 0,
       isPrimary: true,
@@ -121,7 +132,7 @@ const createMockImages = (productId: string): ProductImage[] => {
     {
       id: `img-${productId}-2`,
       productId,
-      imageUrl: `/api/placeholder/600/800?text=${productId}-back`,
+      imageUrl: images[1],
       altText: `Product ${productId} back view`,
       sortOrder: 1,
       isPrimary: false,
@@ -129,7 +140,7 @@ const createMockImages = (productId: string): ProductImage[] => {
     {
       id: `img-${productId}-3`,
       productId,
-      imageUrl: `/api/placeholder/600/800?text=${productId}-detail`,
+      imageUrl: images[2],
       altText: `Product ${productId} detail view`,
       sortOrder: 2,
       isPrimary: false,
