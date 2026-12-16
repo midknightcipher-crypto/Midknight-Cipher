@@ -1,16 +1,23 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { useCartStore, useCartTotal } from '@/stores/cart-store'
 import { useCreateOrder } from '@/hooks/use-orders'
+import { useAuthGuard } from '@/hooks/use-auth-guard'
 
 export default function CheckoutPage() {
   const router = useRouter()
   const { cart } = useCartStore()
   const cartTotal = useCartTotal()
   const createOrder = useCreateOrder()
+  const { requireAuth } = useAuthGuard()
   const [step, setStep] = useState(1)
+
+  // Require authentication to access checkout
+  useEffect(() => {
+    requireAuth()
+  }, [requireAuth])
 
   if (!cart || cart.items.length === 0) {
     return (

@@ -10,7 +10,7 @@ export function useAuthGuard() {
       callback?.()
       return true
     }
-    openModal('email-login', callback)
+    openModal('email-otp', callback)
     return false
   }
 

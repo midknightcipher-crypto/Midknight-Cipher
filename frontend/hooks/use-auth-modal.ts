@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 
-type AuthMode = 'email-login' | 'phone-login' | 'register'
+type AuthMode = 'email-otp' | 'phone-login'
 
 interface AuthModalState {
   isOpen: boolean
@@ -12,9 +12,9 @@ interface AuthModalState {
 
 export const useAuthModal = create<AuthModalState>((set) => ({
   isOpen: false,
-  mode: 'email-login',
+  mode: 'email-otp',
   callback: null,
 
-  openModal: (mode = 'email-login', callback) => set({ isOpen: true, mode, callback }),
+  openModal: (mode = 'email-otp', callback) => set({ isOpen: true, mode, callback }),
   closeModal: () => set({ isOpen: false, callback: null }),
 }))

@@ -4,13 +4,11 @@ import { useState, useEffect } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import { X } from 'lucide-react'
 import { useAuthModal } from '@/hooks/use-auth-modal'
-import { LoginForm } from '@/components/forms/login-form'
-import { RegisterForm } from '@/components/forms/register-form'
 import { PhoneLoginForm } from '@/components/forms/phone-login-form'
 import { EmailOtpForm } from '@/components/forms/email-otp-form'
 import { OAuthLogin } from '@/components/auth/oauth-login'
 
-type AuthMode = 'email-login' | 'email-otp' | 'phone-login' | 'register' | 'forgot-password'
+type AuthMode = 'email-otp' | 'phone-login'
 
 interface AuthModalProps {
   isOpen: boolean
@@ -45,14 +43,6 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
             {/* Tabs */}
             <div className="flex border-b border-border">
               <button
-                onClick={() => setMode('email-login')}
-                className={`flex-1 pb-3 text-sm font-medium transition-colors ${
-                  mode === 'email-login' ? 'text-accent border-b-2 border-accent' : 'text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                Email
-              </button>
-              <button
                 onClick={() => setMode('email-otp')}
                 className={`flex-1 pb-3 text-sm font-medium transition-colors ${
                   mode === 'email-otp' ? 'text-accent border-b-2 border-accent' : 'text-muted-foreground hover:text-foreground'
@@ -68,31 +58,14 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
               >
                 Phone OTP
               </button>
-              <button
-                onClick={() => setMode('register')}
-                className={`flex-1 pb-3 text-sm font-medium transition-colors ${
-                  mode === 'register' ? 'text-accent border-b-2 border-accent' : 'text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                Register
-              </button>
             </div>
 
             {/* Content */}
-            {mode === 'email-login' && (
-              <>
-                <LoginForm onSuccess={handleSuccess} />
-                <OAuthLogin onSuccess={handleSuccess} />
-              </>
-            )}
             {mode === 'email-otp' && <EmailOtpForm onSuccess={handleSuccess} />}
             {mode === 'phone-login' && <PhoneLoginForm onSuccess={handleSuccess} />}
-            {mode === 'register' && (
-              <>
-                <RegisterForm onSuccess={handleSuccess} />
-                <OAuthLogin onSuccess={handleSuccess} />
-              </>
-            )}
+
+            {/* OAuth Section */}
+            <OAuthLogin onSuccess={handleSuccess} />
           </div>
         </Dialog.Content>
       </Dialog.Portal>

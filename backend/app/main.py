@@ -125,6 +125,7 @@ async def root():
     """
     Root endpoint.
     """
+    print("ROOT ENDPOINT CALLED")
     return {
         "message": f"Welcome to {settings.APP_NAME} API",
         "version": settings.APP_VERSION,

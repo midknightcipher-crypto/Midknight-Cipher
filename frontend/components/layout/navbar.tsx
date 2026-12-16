@@ -67,7 +67,7 @@ export function Navbar() {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onFocus={() => setIsSearchFocused(true)}
                   onBlur={() => setIsSearchFocused(false)}
-                  placeholder="Search for products, brands, and more..."
+                  placeholder="Search products, collections, designs..."
                   className="flex-1 px-5 py-2.5 bg-transparent outline-none text-sm placeholder:text-muted-foreground"
                 />
                 <button
@@ -192,7 +192,7 @@ export function Navbar() {
 
               {!isAuthenticated ? (
                 <button
-                  onClick={() => openModal('email-login')}
+                  onClick={() => openModal('email-otp')}
                   className="p-3 hover:bg-accent rounded-full transition-all duration-300 hover:scale-110 hidden sm:block"
                   aria-label="Sign In"
                 >

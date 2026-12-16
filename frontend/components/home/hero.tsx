@@ -63,14 +63,6 @@ const defaultSlides: HeroSlide[] = [
     badge: 'NEW'
   },
   {
-    title: 'MEMBER EXCLUSIVE',
-    subtitle: 'Get 10% off your first order when you sign up.',
-    ctaText: 'JOIN NOW',
-    ctaLink: '/auth/register',
-    imageUrl: 'https://images.unsplash.com/photo-1445205170230-053b83016050?w=1920&q=80',
-    badge: 'EXCLUSIVE'
-  },
-  {
     title: 'FREE SHIPPING',
     subtitle: 'On all orders over ₹999. Shop more, save more.',
     ctaText: 'SHOP NOW',

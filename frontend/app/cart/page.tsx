@@ -1,12 +1,16 @@
 'use client'
 
+import { useRouter } from 'next/navigation'
 import { useCartStore, useCartItemCount, useCartTotal } from '@/stores/cart-store'
 import { useEffect } from 'react'
+import { useAuthGuard } from '@/hooks/use-auth-guard'
 
 export default function CartPage() {
+  const router = useRouter()
   const { cart, loadCart, clearCart } = useCartStore()
   const itemCount = useCartItemCount()
   const cartTotal = useCartTotal()
+  const { requireAuth } = useAuthGuard()
 
   useEffect(() => {
     loadCart()
@@ -43,7 +47,7 @@ export default function CartPage() {
       </div>
 
       <div className="space-x-4">
-        <button className="px-6 py-3 bg-accent text-white rounded hover:bg-accent/90">
+        <button onClick={() => requireAuth(() => router.push('/checkout'))} className="px-6 py-3 bg-accent text-white rounded hover:bg-accent/90">
           Checkout
         </button>
         <button onClick={clearCart} className="px-6 py-3 border border-border rounded hover:border-accent">

@@ -11,7 +11,7 @@ class Settings(BaseSettings):
 
     # Server
     HOST: str = "0.0.0.0"
-    PORT: int = 8000
+    PORT: int = 8005
 
     # Frontend
     FRONTEND_URL: str = "http://localhost:3000"

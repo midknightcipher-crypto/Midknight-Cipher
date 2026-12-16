@@ -1,14 +1,13 @@
 'use client'
 
-import { useState } from 'react'
-import { Search as SearchIcon, X } from 'lucide-react'
-import { Input } from '@/components/ui/input'
-import { Button } from '@/components/ui/button'
+import { useState, useEffect } from 'react'
+import { useSearchParams } from 'next/navigation'
 import { ProductCard } from '@/components/product/product-card'
 import { EmptySearch } from '@/components/ui/empty-state'
 import { useProducts } from '@/hooks/use-products'
 
 export default function SearchPage() {
+  const searchParams = useSearchParams()
   const [query, setQuery] = useState('')
   const [recentSearches, setRecentSearches] = useState<string[]>(['oversized tee', 'hoodie', 'winter'])
   const [suggestedSearches] = useState<string[]>(['graphic t-shirts', 'oversized', 'hoodies', 'winter collection', 'new drop'])
@@ -18,13 +17,13 @@ export default function SearchPage() {
     limit: query ? 50 : 4,
   })
 
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault()
-    // Add to recent searches
-    if (query && !recentSearches.includes(query)) {
-      setRecentSearches([query, ...recentSearches.slice(0, 4)])
+  // Get query from URL on mount
+  useEffect(() => {
+    const searchQuery = searchParams.get('q')
+    if (searchQuery) {
+      setQuery(searchQuery)
     }
-  }
+  }, [searchParams])
 
   const handleRecentSearchClick = (search: string) => {
     setQuery(search)
@@ -54,29 +53,6 @@ export default function SearchPage() {
 
       <div className="section">
         <div className="container-custom">
-          {/* Search Header */}
-          <div className="mb-8">
-            <form onSubmit={handleSearch} className="relative">
-              <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-              <Input
-                type="text"
-                placeholder="Search products, collections, designs..."
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                className="pl-10 pr-10 h-12 text-base"
-              />
-              {query && (
-                <button
-                  type="button"
-                  onClick={() => setQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2"
-                >
-                  <X className="h-5 w-5 text-muted-foreground" />
-                </button>
-              )}
-            </form>
-          </div>
-
         {/* Search Results */}
         {query ? (
           <div>

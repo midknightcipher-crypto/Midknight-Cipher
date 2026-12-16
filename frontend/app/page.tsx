@@ -91,14 +91,6 @@ export default function Home() {
       subtitle: 'On orders over ₹999',
       link: '/shop',
       badge: 'FREE'
-    },
-    {
-      id: '5',
-      image: 'https://images.unsplash.com/photo-1520256862855-39db508080b6?w=1920&q=80',
-      title: 'MEMBER EXCLUSIVE',
-      subtitle: 'Get 10% off first order',
-      link: '/auth/register',
-      badge: 'EXCLUSIVE'
     }
   ]
 

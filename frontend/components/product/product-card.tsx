@@ -5,8 +5,6 @@ import { Heart, ShoppingBag, Eye, Flame } from 'lucide-react'
 import { Product, ProductVariant } from '@/types'
 import { useCartStore } from '@/stores/cart-store'
 import { useWishlistStore } from '@/stores/wishlist-store'
-import { useAddToWishlist, useRemoveFromWishlist } from '@/hooks/use-wishlist'
-import { useAuthGuard } from '@/hooks/use-auth-guard'
 import { Button } from '@/components/ui/button'
 import { ImagePlaceholder } from '@/components/ui/image-placeholder'
 import { useState, useEffect } from 'react'
@@ -18,9 +16,7 @@ interface ProductCardProps {
 
 export function ProductCard({ product, variant }: ProductCardProps) {
   const { addItem, openCart } = useCartStore()
-  const { isInWishlist } = useWishlistStore()
-  const addToWishlist = useAddToWishlist()
-  const removeFromWishlist = useRemoveFromWishlist()
+  const { isInWishlist, addToWishlist, removeFromWishlist } = useWishlistStore()
   const [liveViewers, setLiveViewers] = useState(Math.floor(Math.random() * 20) + 5)
 
   const primaryVariant = variant || product.variants?.[0]
@@ -49,13 +45,12 @@ export function ProductCard({ product, variant }: ProductCardProps) {
     openCart()
   }
 
-  const { requireAuth } = useAuthGuard()
-
-  const handleWishlist = async () => {
+  const handleWishlist = () => {
+    // Update local store only - no API call required for viewing products
     if (isWishlisted) {
-      await removeFromWishlist.mutateAsync(product.id)
+      removeFromWishlist(product.id)
     } else {
-      await addToWishlist.mutateAsync(product.id)
+      addToWishlist(product.id)
     }
   }
 
@@ -112,7 +107,7 @@ export function ProductCard({ product, variant }: ProductCardProps) {
 
           {/* Wishlist Button */}
           <button
-            onClick={(e) => { e.preventDefault(); e.stopPropagation(); requireAuth(handleWishlist) }}
+            onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleWishlist() }}
             className="absolute top-3 right-3 p-2.5 bg-background/90 backdrop-blur-md rounded-full hover:bg-background transition-all duration-300 opacity-0 group-hover:opacity-100 hover:scale-110 z-10"
             aria-label="Add to wishlist"
           >
