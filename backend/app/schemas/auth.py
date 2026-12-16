@@ -151,7 +151,6 @@ class OAuthCallbackRequest(BaseSchema):
     """Schema for OAuth callback"""
     provider: str = Field(..., description="OAuth provider: google, apple, etc.")
     code: str = Field(..., description="OAuth authorization code")
-    redirect_uri: Optional[str] = None
 
 
 class OAuthRegisterRequest(BaseSchema):

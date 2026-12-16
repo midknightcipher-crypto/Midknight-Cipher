@@ -3,7 +3,7 @@ OAuth service for handling Google and Apple OAuth flows
 """
 import httpx
 from typing import Optional, Dict, Any
-from app.core.config import settings
+from app.core.config import settings, GOOGLE_REDIRECT_URI, APPLE_REDIRECT_URI
 
 
 class OAuthService:
@@ -23,7 +23,7 @@ class OAuthService:
             "code": code,
             "client_id": settings.GOOGLE_CLIENT_ID,
             "client_secret": settings.GOOGLE_CLIENT_SECRET,
-            "redirect_uri": settings.GOOGLE_REDIRECT_URI,
+            "redirect_uri": GOOGLE_REDIRECT_URI,
             "grant_type": "authorization_code",
         }
 
@@ -82,12 +82,12 @@ class OAuthService:
         """Generate Google OAuth authorization URL"""
         params = {
             "client_id": settings.GOOGLE_CLIENT_ID,
-            "redirect_uri": settings.GOOGLE_REDIRECT_URI,
+            "redirect_uri": GOOGLE_REDIRECT_URI,
             "response_type": "code",
             "scope": "openid email profile",
             "access_type": "offline",
         }
-        return f"https://accounts.google.com/o/oauth2/v2/auth?{self._build_query_string(params)}"
+        return f"https://accounts.google.com/o/oauth2/v2/auth?{OAuthService._build_query_string(params)}"
 
     @staticmethod
     def _build_query_string(params: Dict[str, str]) -> str:

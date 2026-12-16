@@ -48,7 +48,7 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
         })
     
     return JSONResponse(
-        status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+        status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
         content={
             "success": False,
             "error": {
@@ -111,6 +111,13 @@ async def integrity_error_handler(request: Request, exc: IntegrityError) -> JSON
 
 async def generic_exception_handler(request: Request, exc: Exception) -> JSONResponse:
     """Handle all other exceptions"""
+    import traceback
+    
+    # Log the full exception for debugging
+    import logging
+    logger = logging.getLogger(__name__)
+    logger.error(f"Unhandled exception: {str(exc)}\n{traceback.format_exc()}")
+    
     return JSONResponse(
         status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
         content={
@@ -118,7 +125,7 @@ async def generic_exception_handler(request: Request, exc: Exception) -> JSONRes
             "error": {
                 "code": "INTERNAL_ERROR",
                 "message": "An unexpected error occurred",
-                "details": {"error": str(exc)} if False else {}  # Don't expose error details in production
+                "details": {"error": str(exc)} if True else {}  # Enable error details for development
             },
             "request_id": request.state.request_id if hasattr(request.state, "request_id") else str(uuid.uuid4())
         }

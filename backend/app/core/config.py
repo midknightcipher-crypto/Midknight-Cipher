@@ -75,14 +75,12 @@ class Settings(BaseSettings):
     # OAuth - Google
     GOOGLE_CLIENT_ID: str = ""
     GOOGLE_CLIENT_SECRET: str = ""
-    GOOGLE_REDIRECT_URI: str = "http://localhost:3000/auth/callback/google"
 
     # OAuth - Apple
     APPLE_CLIENT_ID: str = ""
     APPLE_TEAM_ID: str = ""
     APPLE_KEY_ID: str = ""
     APPLE_PRIVATE_KEY: str = ""
-    APPLE_REDIRECT_URI: str = "http://localhost:3000/auth/callback/apple"
 
     class Config:
         env_file = ".env"
@@ -90,3 +88,7 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+
+# Compute OAuth redirect URIs after settings are loaded
+GOOGLE_REDIRECT_URI = f"{settings.FRONTEND_URL}/auth/callback/google"
+APPLE_REDIRECT_URI = f"{settings.FRONTEND_URL}/auth/callback/apple"
