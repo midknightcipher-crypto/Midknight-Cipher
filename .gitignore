@@ -14,7 +14,7 @@ develop-eggs/
 dist/
 downloads/
 eggs/
-.eggs/
+.eggs
 lib/
 lib64/
 parts/
@@ -29,6 +29,9 @@ MANIFEST
 venv/
 ENV/
 env/
+
+# Frontend lib (exclude from Python lib ignore)
+!frontend/lib/
 
 # Node
 node_modules/
