@@ -2,7 +2,7 @@
 
 import { useEffect, useState, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { authApi } from '@/lib/api/auth'
+import { authApi } from '@/lib/api/auth/index'
 import { useAuthStore } from '@/stores/auth-store'
 import { brand } from '@/config/brand'
 

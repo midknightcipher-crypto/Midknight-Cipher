@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { User } from '@/lib/api/auth'
+import { User } from '@/lib/api/auth/index'
 
 interface AuthStore {
   user: User | null
