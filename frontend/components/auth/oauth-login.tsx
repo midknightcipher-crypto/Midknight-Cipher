@@ -1,7 +1,7 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
-import { authApi } from '@/lib/api/auth/index'
+import { authApi } from '@/lib/api/auth'
 
 interface OAuthLoginProps {
   onSuccess?: () => void

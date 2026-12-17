@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { authApi, type LoginRequest, type RegisterRequest, type AuthResponse } from '@/lib/api/auth/index'
+import { authApi, type LoginRequest, type RegisterRequest, type AuthResponse } from '@/lib/api/auth'
 import { useAuthStore } from '@/stores/auth-store'
 
 export const useLogin = () => {
