@@ -1,10 +1,16 @@
 'use client'
 
 import { useSearchParams } from 'next/navigation'
+import { useRouter } from 'next/navigation'
+import { brand } from '@/config/brand'
+import { Suspense } from 'react'
 
-export default function OrderSuccessPage() {
+export const dynamic = 'force-dynamic'
+
+function OrderSuccessContent() {
   const searchParams = useSearchParams()
   const orderId = searchParams.get('orderId')
+  const router = useRouter()
 
   return (
     <div className="container-custom py-20 text-center">
@@ -15,10 +21,25 @@ export default function OrderSuccessPage() {
         {orderId && (
           <p className="text-sm text-muted mb-8">Order ID: {orderId}</p>
         )}
-        <button className="px-6 py-3 bg-accent text-white rounded hover:bg-accent/90">
+        <button
+          onClick={() => router.push('/shop')}
+          className="px-6 py-3 bg-accent text-white rounded hover:bg-accent/90"
+        >
           Continue Shopping
         </button>
       </div>
     </div>
+  )
+}
+
+export default function OrderSuccessPage() {
+  return (
+    <Suspense fallback={
+      <div className="container-custom py-20 text-center">
+        <p>Loading...</p>
+      </div>
+    }>
+      <OrderSuccessContent />
+    </Suspense>
   )
 }

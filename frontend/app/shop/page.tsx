@@ -16,9 +16,11 @@ export default function ShopPage() {
     <>
       {/* Hero Section */}
       <div className="relative h-[50vh] min-h-[400px] bg-muted">
-        <img
+        <Image
           src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1920&q=80"
           alt="Shop"
+          width={1920}
+          height={400}
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-black/40" />
@@ -37,7 +39,7 @@ export default function ShopPage() {
             placeholder="Search products..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full max-w-md px-4 py-3 border border-border bg-surface rounded-lg focus:outline-none focus:border-accent"
+            className="w-full max-w-md px-4 py-3 border border-border bg-card rounded-lg focus:outline-none focus:border-accent"
           />
         </div>
 

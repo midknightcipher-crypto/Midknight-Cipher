@@ -1,12 +1,15 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { ProductCard } from '@/components/product/product-card'
 import { EmptySearch } from '@/components/ui/empty-state'
 import { useProducts } from '@/hooks/use-products'
+import Image from 'next/image'
 
-export default function SearchPage() {
+export const dynamic = 'force-dynamic'
+
+function SearchContent() {
   const searchParams = useSearchParams()
   const [query, setQuery] = useState('')
   const [recentSearches, setRecentSearches] = useState<string[]>(['oversized tee', 'hoodie', 'winter'])
@@ -37,16 +40,18 @@ export default function SearchPage() {
     <>
       {/* Hero Section */}
       <div className="relative h-[40vh] min-h-[300px] bg-muted">
-        <img
+        <Image
           src="https://images.unsplash.com/photo-1550263112-589fbc918884?w=1920&q=80"
           alt="Search"
+          width={1920}
+          height={300}
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-black/40" />
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="text-center text-white max-w-2xl px-4">
             <h1 className="text-display mb-4">SEARCH</h1>
-            <p className="text-xl md:text-2xl font-light">Find exactly what you're looking for</p>
+            <p className="text-xl md:text-2xl font-light">Find exactly what you&apos;re looking for</p>
           </div>
         </div>
       </div>
@@ -134,5 +139,19 @@ export default function SearchPage() {
       </div>
     </div>
     </>
+  )
+}
+
+export default function SearchPage() {
+  return (
+    <Suspense fallback={
+      <div className="section">
+        <div className="container-custom py-20 text-center">
+          <p>Loading...</p>
+        </div>
+      </div>
+    }>
+      <SearchContent />
+    </Suspense>
   )
 }

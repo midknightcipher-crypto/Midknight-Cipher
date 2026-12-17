@@ -4,6 +4,7 @@ import { useAddresses, useCreateAddress, useUpdateAddress, useDeleteAddress } fr
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Trash2, Edit, Plus } from 'lucide-react';
+import { brand } from '@/config/brand';
 
 export default function AddressesPage() {
   const { data: addresses, isLoading } = useAddresses();
@@ -63,7 +64,7 @@ export default function AddressesPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="container-custom py-8">
       <div className="flex justify-between items-center mb-8">
         <h1 className="text-3xl font-bold">My Addresses</h1>
         <Button onClick={() => setShowForm(!showForm)}>
@@ -73,7 +74,7 @@ export default function AddressesPage() {
       </div>
 
       {showForm && (
-        <div className="bg-white p-6 rounded-lg shadow mb-8">
+        <div className="bg-card border border-border p-6 rounded-lg mb-8">
           <h2 className="text-xl font-semibold mb-4">
             {editingId ? 'Edit Address' : 'New Address'}
           </h2>
@@ -84,7 +85,7 @@ export default function AddressesPage() {
                 placeholder="Full Name"
                 value={formData.full_name}
                 onChange={(e) => setFormData({ ...formData, full_name: e.target.value })}
-                className="border p-2 rounded"
+                className="border border-border bg-background p-2 rounded focus:outline-none focus:border-accent"
                 required
               />
               <input
@@ -92,7 +93,7 @@ export default function AddressesPage() {
                 placeholder="Phone"
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                className="border p-2 rounded"
+                className="border border-border bg-background p-2 rounded focus:outline-none focus:border-accent"
                 required
               />
               <input
@@ -100,7 +101,7 @@ export default function AddressesPage() {
                 placeholder="Address Line 1"
                 value={formData.address_line1}
                 onChange={(e) => setFormData({ ...formData, address_line1: e.target.value })}
-                className="border p-2 rounded"
+                className="border border-border bg-background p-2 rounded focus:outline-none focus:border-accent"
                 required
               />
               <input
@@ -108,14 +109,14 @@ export default function AddressesPage() {
                 placeholder="Address Line 2"
                 value={formData.address_line2}
                 onChange={(e) => setFormData({ ...formData, address_line2: e.target.value })}
-                className="border p-2 rounded"
+                className="border border-border bg-background p-2 rounded focus:outline-none focus:border-accent"
               />
               <input
                 type="text"
                 placeholder="City"
                 value={formData.city}
                 onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                className="border p-2 rounded"
+                className="border border-border bg-background p-2 rounded focus:outline-none focus:border-accent"
                 required
               />
               <input
@@ -123,7 +124,7 @@ export default function AddressesPage() {
                 placeholder="State"
                 value={formData.state}
                 onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                className="border p-2 rounded"
+                className="border border-border bg-background p-2 rounded focus:outline-none focus:border-accent"
                 required
               />
               <input
@@ -131,7 +132,7 @@ export default function AddressesPage() {
                 placeholder="Postal Code"
                 value={formData.postal_code}
                 onChange={(e) => setFormData({ ...formData, postal_code: e.target.value })}
-                className="border p-2 rounded"
+                className="border border-border bg-background p-2 rounded focus:outline-none focus:border-accent"
                 required
               />
               <input
@@ -139,7 +140,7 @@ export default function AddressesPage() {
                 placeholder="Country"
                 value={formData.country}
                 onChange={(e) => setFormData({ ...formData, country: e.target.value })}
-                className="border p-2 rounded"
+                className="border border-border bg-background p-2 rounded focus:outline-none focus:border-accent"
               />
             </div>
             <label className="flex items-center">
@@ -174,23 +175,23 @@ export default function AddressesPage() {
         {addresses?.map((address) => (
           <div
             key={address.id}
-            className={`p-6 rounded-lg shadow ${
-              address.is_default ? 'border-2 border-blue-500' : 'bg-white'
+            className={`p-6 rounded-lg border ${
+              address.is_default ? 'border-2 border-accent bg-accent/10' : 'border-border bg-card'
             }`}
           >
             {address.is_default && (
-              <span className="text-sm text-blue-600 font-semibold mb-2 block">
+              <span className="text-sm text-accent font-semibold mb-2 block">
                 Default Address
               </span>
             )}
             <p className="font-semibold">{address.full_name}</p>
-            <p className="text-gray-600">{address.phone}</p>
+            <p className="text-muted-foreground">{address.phone}</p>
             <p className="mt-2">{address.address_line1}</p>
             {address.address_line2 && <p>{address.address_line2}</p>}
             <p>
               {address.city}, {address.state} - {address.postal_code}
             </p>
-            <p className="text-gray-600">{address.country}</p>
+            <p className="text-muted-foreground">{address.country}</p>
             <div className="flex gap-2 mt-4">
               <Button
                 size="sm"

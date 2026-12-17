@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Button } from './button'
+import Image from 'next/image'
 
 interface CarouselProps {
   children: React.ReactNode
@@ -163,9 +164,11 @@ export function BannerCarousel({ banners }: BannerCarouselProps) {
       <Carousel autoplay autoplayInterval={4000} showArrows={false} showDots={true}>
         {banners.map((banner) => (
           <div key={banner.id} className="relative group cursor-pointer">
-            <img
+            <Image
               src={banner.image}
               alt={banner.title || 'Banner'}
+              width={1920}
+              height={256}
               className="w-full h-48 md:h-64 object-cover group-hover:scale-105 transition-transform duration-500"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />

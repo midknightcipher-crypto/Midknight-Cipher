@@ -24,13 +24,13 @@ export default function WishlistPage() {
   );
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="container-custom py-8">
       <h1 className="text-3xl font-bold mb-8">My Wishlist</h1>
 
       {wishlistProducts.length === 0 ? (
         <div className="text-center py-12">
-          <p className="text-gray-500 mb-4">Your wishlist is empty</p>
-          <a href="/shop" className="text-blue-600 hover:underline">
+          <p className="text-muted-foreground mb-4">Your wishlist is empty</p>
+          <a href="/shop" className="text-accent hover:underline">
             Continue Shopping
           </a>
         </div>

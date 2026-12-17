@@ -113,7 +113,7 @@ export function Navbar() {
                           <Link href="/collections/new-drop" className="block text-sm hover:text-accent transition-colors">Drop 001</Link>
                           <Link href="/collections/after-dark" className="block text-sm hover:text-accent transition-colors">After Dark</Link>
                           <Link href="/collections/night-archive" className="block text-sm hover:text-accent transition-colors">Night Archive</Link>
-                          <Link href="/collections/winter-26" className="block text-sm hover:text-accent transition-colors">Winter '26</Link>
+                          <Link href="/collections/winter-26" className="block text-sm hover:text-accent transition-colors">Winter &apos;26</Link>
                         </div>
                       </div>
                       <div>
@@ -147,7 +147,7 @@ export function Navbar() {
                         <h4 className="text-xs font-semibold tracking-wider text-muted-foreground mb-4">SEASONAL</h4>
                         <div className="space-y-3">
                           <Link href="/collections/new-drop" className="block text-sm hover:text-accent transition-colors">Drop 001</Link>
-                          <Link href="/collections/winter-26" className="block text-sm hover:text-accent transition-colors">Winter '26</Link>
+                          <Link href="/collections/winter-26" className="block text-sm hover:text-accent transition-colors">Winter &apos;26</Link>
                         </div>
                       </div>
                       <div>

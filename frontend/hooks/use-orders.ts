@@ -15,6 +15,14 @@ export const useOrder = (orderId: string) => {
   })
 }
 
+export const useOrderById = (orderId: string) => {
+  return useQuery({
+    queryKey: ['order', orderId],
+    queryFn: () => ordersApi.getOrder(orderId),
+    enabled: !!orderId,
+  })
+}
+
 export const useOrders = (skip = 0, limit = 100) => {
   return useQuery({
     queryKey: ['orders', skip, limit],

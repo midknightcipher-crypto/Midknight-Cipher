@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label'
 import { Separator } from '@/components/ui/separator'
 import { Switch } from '@/components/ui/switch'
 import { User, Mail, Bell, Shield } from 'lucide-react'
+import { brand } from '@/config/brand'
 
 export default function AccountSettingsPage() {
   const [isLoading, setIsLoading] = useState(false)

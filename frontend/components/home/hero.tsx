@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { ImagePlaceholder } from '@/components/ui/image-placeholder'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 interface HeroSlide {
@@ -83,9 +83,9 @@ const defaultSlides: HeroSlide[] = [
 export function Hero({ slides = defaultSlides }: HeroProps) {
   const [currentSlide, setCurrentSlide] = useState(0)
 
-  const nextSlide = () => {
+  const nextSlide = useCallback(() => {
     setCurrentSlide((prev) => (prev + 1) % slides.length)
-  }
+  }, [slides.length])
 
   const prevSlide = () => {
     setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)
@@ -101,7 +101,7 @@ export function Hero({ slides = defaultSlides }: HeroProps) {
       nextSlide()
     }, 5000)
     return () => clearInterval(interval)
-  }, [])
+  }, [nextSlide])
 
   const slide = slides[currentSlide]
 

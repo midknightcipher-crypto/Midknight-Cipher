@@ -1,11 +1,14 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { authApi } from '@/lib/api/auth'
 import { useAuthStore } from '@/stores/auth-store'
+import { brand } from '@/config/brand'
 
-export default function GoogleCallbackPage() {
+export const dynamic = 'force-dynamic'
+
+function GoogleCallbackContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const [loading, setLoading] = useState(true)
@@ -30,17 +33,17 @@ export default function GoogleCallbackPage() {
 
       try {
         const response = await authApi.oauthGoogle(code)
-        
+
         // Store tokens
         useAuthStore.getState().setUser(response.user)
         useAuthStore.getState().setTokens(response.access_token, response.refresh_token)
-        
+
         // Redirect to home or intended page
         const redirect = searchParams.get('redirect') || '/'
         router.push(redirect)
       } catch (err) {
         console.error('Google OAuth error:', err)
-        setError('Failed to authenticate with Google')
+        setError('Failed to authenticate with Google. Please try again.')
         setLoading(false)
       }
     }
@@ -77,4 +80,19 @@ export default function GoogleCallbackPage() {
   }
 
   return null
+}
+
+export default function GoogleCallbackPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-accent mx-auto mb-4"></div>
+          <p className="text-muted-foreground">Loading...</p>
+        </div>
+      </div>
+    }>
+      <GoogleCallbackContent />
+    </Suspense>
+  )
 }

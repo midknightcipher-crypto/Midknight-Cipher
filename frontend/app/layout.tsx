@@ -11,8 +11,14 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
 const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-display" })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
   title: brand.metadata.defaultTitle,
   description: brand.metadata.defaultDescription,
+  openGraph: {
+    title: brand.metadata.defaultTitle,
+    description: brand.metadata.defaultDescription,
+    images: [brand.metadata.ogImage],
+  },
 }
 
 export default function RootLayout({

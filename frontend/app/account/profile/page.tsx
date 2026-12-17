@@ -1,5 +1,11 @@
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { brand } from '@/config/brand'
+
+export const metadata = {
+  title: `Profile Settings - ${brand.name}`,
+  description: 'Update your personal information.',
+}
 
 export default function ProfilePage() {
   return (

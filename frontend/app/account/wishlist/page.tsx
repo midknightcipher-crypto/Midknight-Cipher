@@ -1,3 +1,5 @@
+'use client'
+
 import { ProductCard } from '@/components/product/product-card'
 import { EmptyWishlist } from '@/components/ui/empty-state'
 import { useWishlist } from '@/hooks/use-wishlist'

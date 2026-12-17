@@ -2,6 +2,11 @@ import Link from 'next/link'
 import { ForgotPasswordForm } from '@/components/forms/forgot-password-form'
 import { brand } from '@/config/brand'
 
+export const metadata = {
+  title: `Forgot Password - ${brand.name}`,
+  description: 'Reset your password.',
+}
+
 export default function ForgotPasswordPage() {
   return (
     <div className="min-h-screen flex items-center justify-center py-12 px-4">

@@ -1,11 +1,14 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { authApi } from '@/lib/api/auth'
 import { useAuthStore } from '@/stores/auth-store'
+import { brand } from '@/config/brand'
 
-export default function AppleCallbackPage() {
+export const dynamic = 'force-dynamic'
+
+function AppleCallbackContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const [loading, setLoading] = useState(true)
@@ -39,17 +42,17 @@ export default function AppleCallbackPage() {
           first_name: first_name || undefined,
           last_name: last_name || undefined,
         })
-        
+
         // Store tokens
         useAuthStore.getState().setUser(response.user)
         useAuthStore.getState().setTokens(response.access_token, response.refresh_token)
-        
+
         // Redirect to home or intended page
         const redirect = searchParams.get('redirect') || '/'
         router.push(redirect)
       } catch (err) {
         console.error('Apple OAuth error:', err)
-        setError('Failed to authenticate with Apple')
+        setError('Failed to authenticate with Apple. Please try again.')
         setLoading(false)
       }
     }
@@ -86,4 +89,19 @@ export default function AppleCallbackPage() {
   }
 
   return null
+}
+
+export default function AppleCallbackPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-accent mx-auto mb-4"></div>
+          <p className="text-muted-foreground">Loading...</p>
+        </div>
+      </div>
+    }>
+      <AppleCallbackContent />
+    </Suspense>
+  )
 }

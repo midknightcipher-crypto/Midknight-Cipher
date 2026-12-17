@@ -9,6 +9,7 @@ import { Truck, Shield, RotateCcw, Heart, Mail, Clock, Users, Star, ShoppingBag,
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import { useProducts } from '@/hooks/use-products'
+import Image from 'next/image'
 
 export default function Home() {
   const [dealEndTime, setDealEndTime] = useState<Date | null>(null)
@@ -236,9 +237,11 @@ export default function Home() {
           {categories.map((category) => (
             <Link key={category.name} href={category.link} className="group">
               <div className="relative aspect-square overflow-hidden rounded-lg bg-muted">
-                <img
+                <Image
                   src={category.image}
                   alt={category.name}
+                  width={300}
+                  height={300}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
                 />
                 <div className="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors" />
@@ -395,9 +398,11 @@ function TestimonialsSection({ testimonials }: { testimonials: any[] }) {
         {testimonials.map((testimonial) => (
           <div key={testimonial.id} className="bg-card border border-border rounded-lg p-6 hover:shadow-lg transition-shadow">
             <div className="flex items-center gap-4 mb-4">
-              <img
+              <Image
                 src={testimonial.image}
                 alt={testimonial.name}
+                width={48}
+                height={48}
                 className="w-12 h-12 rounded-full object-cover"
               />
               <div>
@@ -409,7 +414,7 @@ function TestimonialsSection({ testimonials }: { testimonials: any[] }) {
                 </div>
               </div>
             </div>
-            <p className="text-muted-foreground mb-4">"{testimonial.text}"</p>
+            <p className="text-muted-foreground mb-4">&quot;{testimonial.text}&quot;</p>
             <p className="text-xs text-muted-foreground">{testimonial.date}</p>
           </div>
         ))}

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { MailCheck, ArrowLeft, RefreshCw } from 'lucide-react'
 import { useState, useEffect } from 'react'
+import { brand } from '@/config/brand'
 
 export default function VerifyEmailPage() {
   const [status, setStatus] = useState<'loading' | 'success' | 'expired' | 'invalid'>('loading')
@@ -29,15 +30,15 @@ export default function VerifyEmailPage() {
   return (
     <div className="min-h-screen flex items-center justify-center py-12 px-4">
       <div className="w-full max-w-md">
-        <Link href="/auth/login" className="inline-flex items-center text-sm text-muted-foreground hover:text-primary mb-6">
+        <Link href="/" className="inline-flex items-center text-sm text-muted-foreground hover:text-primary mb-6">
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Back to Login
+          Back to Home
         </Link>
 
         {status === 'loading' && (
           <div className="text-center space-y-6">
             <div className="flex justify-center">
-              <div className="h-12 w-12 bg-surface rounded-sm flex items-center justify-center animate-pulse">
+              <div className="h-12 w-12 bg-card rounded-sm flex items-center justify-center animate-pulse">
                 <MailCheck className="h-6 w-6 text-muted-foreground" />
               </div>
             </div>
@@ -64,7 +65,7 @@ export default function VerifyEmailPage() {
               </p>
             </div>
             <Button asChild className="w-full">
-              <a href="/auth/login">Continue to Login</a>
+              <a href="/">Continue to Home</a>
             </Button>
           </div>
         )}
